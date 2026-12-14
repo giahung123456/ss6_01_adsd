@@ -163,12 +163,48 @@ export default function BookingForm({prefill}) {
         <div className="field-row">
           <label className="field">
             <span className="field-label">Từ</span>
-            <input type="time" className="field-control" value={form.startTime} onChange={updateField('startTime')} />
+            <span className="date-input-box">
+              <span className="date-input-text" aria-hidden="true">
+                {form.startTime || '--:--'}
+              </span>
+              <span className="date-input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <input
+                type="time"
+                className="date-input-native"
+                aria-label="Giờ bắt đầu"
+                value={form.startTime}
+                onChange={updateField('startTime')}
+                onClick={openDatePicker}
+              />
+            </span>
           </label>
 
           <label className="field">
             <span className="field-label">Đến</span>
-            <input type="time" className="field-control" value={form.endTime} onChange={updateField('endTime')} />
+            <span className="date-input-box">
+              <span className="date-input-text" aria-hidden="true">
+                {form.endTime || '--:--'}
+              </span>
+              <span className="date-input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <input
+                type="time"
+                className="date-input-native"
+                aria-label="Giờ kết thúc"
+                value={form.endTime}
+                onChange={updateField('endTime')}
+                onClick={openDatePicker}
+              />
+            </span>
           </label>
         </div>
 

@@ -16,9 +16,9 @@ Tài liệu này ghi lại các quyết định sản phẩm và giao diện ch�
    - Danh sách trên mọi màn hình (`Phòng họp`, `Lịch của tôi`) đều trình bày bằng thẻ (card), tuyệt đối không dùng `<table>`; bố cục thẻ tự co giãn/xếp dọc trên màn hình điện thoại.
    - *Kiểm tra trên web*: Kiểm tra DOM không có phần tử `<table>` cho danh sách; đặt chiều rộng viewport mức điện thoại (ví dụ 375px), các thẻ xếp dọc đọc rõ và không tràn ngang.
 
-4. **Ngày hiển thị `DD/MM/YYYY`, dữ liệu API/CSDL giữ `YYYY-MM-DD`**
-   - Mọi ngày hiển thị cho người dùng trên giao diện (nhãn `Ngày: DD/MM/YYYY` ở `Phòng họp`, ngày trên thẻ `Lịch của tôi`, thông báo có kèm ngày) viết theo dạng `DD/MM/YYYY` (ví dụ `14/12/2026`), không phụ thuộc định dạng locale của trình duyệt trên `<input type="date">`; dữ liệu gửi/nhận qua API và lưu trong CSDL vẫn giữ dạng `YYYY-MM-DD` (ví dụ `2026-12-14`).
-   - *Kiểm tra trên web*: Ngày hiển thị trên giao diện có dạng `14/12/2026`, còn payload JSON trong Network tab của các yêu cầu `/api/...` vẫn là `2026-12-14`.
+4. **Ngày hiển thị `DD/MM/YYYY`, giờ 24h `HH:MM`, dữ liệu API/CSDL giữ `YYYY-MM-DD`**
+   - Mọi ngày hiển thị cho người dùng trên giao diện (nhãn `Ngày: DD/MM/YYYY` ở `Phòng họp`, ô ngày ở `Đặt phòng`, ngày trên thẻ `Lịch của tôi`, thông báo có kèm ngày) viết theo dạng `DD/MM/YYYY` (ví dụ `14/12/2026`), và mọi giờ hiển thị theo định dạng 24 giờ `HH:MM` (ví dụ `09:00`, `14:30`), không phụ thuộc định dạng locale của trình duyệt trên `<input type="date">` hay `<input type="time">` (không hiện `MM/DD/YYYY` hay `AM/PM`); dữ liệu gửi/nhận qua API và lưu trong CSDL vẫn giữ dạng `YYYY-MM-DD` (ví dụ `2026-12-14`).
+   - *Kiểm tra trên web*: Ngày hiển thị trên cả 3 màn có dạng `14/12/2026`, giờ ở ô `Từ`/`Đến` hiện `09:00`/`10:00` (không có `AM/PM`), còn payload JSON trong Network tab của các yêu cầu `/api/...` vẫn là `2026-12-14`.
 
 5. **Màn `Phòng họp` xem tình trạng theo ngày và đặt nhanh phòng đó**
    - Có bộ chọn ngày xem (hiển thị dạng `Ngày: DD/MM/YYYY`); mỗi thẻ phòng hiển thị tên phòng, sức chứa (`Sức chứa: <số> người`), các khung giờ đã đặt còn hiệu lực của mọi người dùng trong ngày đó (`HH:MM–HH:MM đã đặt`) hoặc `Còn trống cả ngày`, cùng nút `Đặt phòng này` chuyển sang màn `Đặt phòng` đã chọn sẵn phòng (và ngày đang xem).

@@ -1,8 +1,16 @@
 import {useEffect, useState} from 'react';
-import {ACTIVE_STATUS, CURRENT_USER, formatDateVN} from './utils.js';
+import {ACTIVE_STATUS, CANCELLED_STATUS, CURRENT_USER, formatDateVN} from './utils.js';
+
+const ALL_STATUS = 'Tất cả';
+const STATUS_FILTERS = [
+  {value: ALL_STATUS, label: 'Tất cả'},
+  {value: ACTIVE_STATUS, label: 'Đã đặt'},
+  {value: CANCELLED_STATUS, label: 'Đã hủy'},
+];
 
 export default function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
+  const [statusFilter, setStatusFilter] = useState(ALL_STATUS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState({type: '', text: ''});
@@ -82,11 +90,51 @@ export default function MyBookingsPage() {
     }
   };
 
+  const cancelledCount = bookings.filter((booking) => booking.status === CANCELLED_STATUS).length;
+  const filteredBookings =
+    statusFilter === ALL_STATUS
+      ? bookings
+      : bookings.filter((booking) => booking.status === statusFilter);
+
+  const emptyMessage =
+    bookings.length === 0
+      ? 'Bạn chưa có lịch đặt phòng nào.'
+      : statusFilter === CANCELLED_STATUS
+        ? 'Bạn chưa có lịch nào đã hủy.'
+        : statusFilter === ACTIVE_STATUS
+          ? 'Bạn không có lịch nào đang đặt.'
+          : 'Không có lịch phù hợp với bộ lọc hiện tại.';
+
   return (
     <section aria-labelledby="my-bookings-heading">
       <h1 id="my-bookings-heading" className="page-title">
         Lịch của tôi
       </h1>
+
+      <div className="bookings-toolbar">
+        <div className="filter-group" role="group" aria-label="Lọc lịch theo trạng thái">
+          {STATUS_FILTERS.map((option) => {
+            const isSelected = statusFilter === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                className={isSelected ? 'filter-btn active' : 'filter-btn'}
+                aria-pressed={isSelected}
+                onClick={() => setStatusFilter(option.value)}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {!loading && !error && (
+          <p className="bookings-summary" aria-live="polite">
+            Số lịch đã hủy: <strong>{cancelledCount}</strong>
+          </p>
+        )}
+      </div>
 
       {notice.text && (
         <p
@@ -105,13 +153,13 @@ export default function MyBookingsPage() {
 
       {loading ? (
         <p className="status-note">Đang tải lịch của bạn...</p>
-      ) : bookings.length === 0 ? (
+      ) : filteredBookings.length === 0 ? (
         <div className="card empty-card">
-          <p className="card-meta">Bạn chưa có lịch đặt phòng nào.</p>
+          <p className="card-meta">{emptyMessage}</p>
         </div>
       ) : (
         <div className="card-grid">
-          {bookings.map((booking) => {
+          {filteredBookings.map((booking) => {
             const isActive = booking.status === ACTIVE_STATUS;
             return (
               <article key={booking.id} className="card booking-item-card">
